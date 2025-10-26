@@ -1,0 +1,421 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: #fff;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 0;
+    border-bottom: 2px solid #0f3460;
+    text-align: center;
+}
+
+.logo h1 {
+    color: #e94560;
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(233, 69, 96, 0.3);
+}
+
+.logo p {
+    color: #8f9bba;
+    font-size: 1.2rem;
+}
+
+/* Баннер */
+.banner {
+    background: linear-gradient(45deg, #0f3460, #1a1a2e);
+    padding: 50px;
+    border-radius: 20px;
+    margin: 40px 0;
+    text-align: center;
+    border: 2px solid #e94560;
+    box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+}
+
+.banner h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #e94560;
+}
+
+.banner p {
+    font-size: 1.3rem;
+    color: #b8d0ff;
+}
+
+/* Сетка кейсов */
+.cases-section {
+    margin: 60px 0;
+}
+
+.cases-section h3 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    color: #e94560;
+}
+
+.cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.case-item {
+    background: linear-gradient(135deg, #0f3460, #1a1a2e);
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    border: 2px solid #16213e;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.case-item::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #e94560, #4CAF50, #2196F3, #e94560);
+    z-index: -1;
+    border-radius: 22px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.case-item:hover::before {
+    opacity: 1;
+}
+
+.case-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(233, 69, 96, 0.3);
+}
+
+.case-image img {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.case-item:hover .case-image img {
+    transform: scale(1.1);
+}
+
+.case-info h4 {
+    color: #e94560;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.case-info p {
+    color: #8f9bba;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.btn-open-case {
+    background: linear-gradient(45deg, #e94560, #d1344e);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-open-case:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(233, 69, 96, 0.4);
+}
+
+/* Модальное окно */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    border: 3px solid #e94560;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #fff;
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: #e94560;
+}
+
+.win-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.win-header h2 {
+    color: #e94560;
+    font-size: 2rem;
+}
+
+/* Выигранный предмет */
+.won-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(233, 69, 96, 0.1);
+    border-radius: 15px;
+    border: 2px solid #e94560;
+}
+
+.item-image img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.item-info h3 {
+    color: #e94560;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.item-rarity {
+    color: #4CAF50;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.item-price {
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Форма Steam */
+.steam-login-form {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #0f3460;
+}
+
+.steam-login-form h4 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #e94560;
+    font-size: 1.3rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #0f3460;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #e94560;
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
+}
+
+.form-group input::placeholder {
+    color: #8f9bba;
+}
+
+.btn-get-skin {
+    width: 100%;
+    background: linear-gradient(45deg, #4CAF50, #45a049);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.btn-get-skin:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+}
+
+.btn-get-skin:disabled {
+    background: #8f9bba;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.security-notice {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: #8f9bba;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* Попап успеха */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.popup-content {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 40px;
+    border-radius: 20px;
+    border: 3px solid #4CAF50;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+.popup-content h3 {
+    color: #4CAF50;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.popup-content p {
+    margin-bottom: 15px;
+    color: #b8d0ff;
+    line-height: 1.5;
+}
+
+.btn-popup-ok {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 15px;
+}
+
+.btn-popup-ok:hover {
+    background: #45a049;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .logo h1 {
+        font-size: 2rem;
+    }
+    
+    .banner {
+        padding: 30px 20px;
+    }
+    
+    .banner h2 {
+        font-size: 1.8rem;
+    }
+    
+    .cases-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        padding: 25px;
+        margin: 10px;
+    }
+    
+    .won-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .cases-section h3 {
+        font-size: 2rem;
+    }
+}

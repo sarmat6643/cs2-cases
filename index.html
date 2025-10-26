@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2 Case Opening - Забери свой скин!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>CS2 CASE OPENING</h1>
+                <p>Открывай кейсы и забирай скины через Steam!</p>
+            </div>
+        </header>
+
+        <section class="banner">
+            <div class="banner-content">
+                <h2>🎮 Открывай кейсы и забирай скины в Steam!</h2>
+                <p>Выигрывай скины CS2 и получай их через авторизацию Steam</p>
+            </div>
+        </section>
+
+        <section class="cases-section">
+            <h3>🎯 Выбери кейс для открытия</h3>
+            <div class="cases-grid">
+                <div class="case-item" data-case="weapon">
+                    <div class="case-image">
+                        <img src="images/case1.png" alt="Оружейный кейс">
+                    </div>
+                    <div class="case-info">
+                        <h4>Оружейный кейс</h4>
+                        <p>AK-47, M4A4, AWP и другие</p>
+                        <button class="btn-open-case" data-case="weapon">ОТКРЫТЬ КЕЙС</button>
+                    </div>
+                </div>
+
+                <div class="case-item" data-case="premium">
+                    <div class="case-image">
+                        <img src="images/case2.png" alt="Премиум кейс">
+                    </div>
+                    <div class="case-info">
+                        <h4>Премиум кейс</h4>
+                        <p>Шанс выиграть нож или перчатки</p>
+                        <button class="btn-open-case" data-case="premium">ОТКРЫТЬ КЕЙС</button>
+                    </div>
+                </div>
+
+                <div class="case-item" data-case="elite">
+                    <div class="case-image">
+                        <img src="images/case3.png" alt="Элитный кейс">
+                    </div>
+                    <div class="case-info">
+                        <h4>Элитный кейс</h4>
+                        <p>Только редкие и дорогие скины</p>
+                        <button class="btn-open-case" data-case="elite">ОТКРЫТЬ КЕЙС</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Модальное окно выигрыша -->
+        <div id="winModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div class="win-header">
+                    <h2>🎉 Поздравляем! Вы выиграли:</h2>
+                </div>
+                
+                <div class="won-item">
+                    <div class="item-image" id="wonItemImage">
+                        <img src="" alt="Выигранный скин">
+                    </div>
+                    <div class="item-info">
+                        <h3 id="wonItemName">Название скина</h3>
+                        <p class="item-rarity" id="wonItemRarity">Редкость</p>
+                        <p class="item-price" id="wonItemPrice">Цена: $0</p>
+                    </div>
+                </div>
+
+                <div class="steam-login-form">
+                    <h4>🔐 Войдите в Steam чтобы получить скин</h4>
+                    <form id="steamLoginForm">
+                        <div class="form-group">
+                            <label for="steamUsername">Логин Steam:</label>
+                            <input type="text" id="steamUsername" name="username" required 
+                                   placeholder="Введите ваш логин Steam">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="steamPassword">Пароль Steam:</label>
+                            <input type="password" id="steamPassword" name="password" required 
+                                   placeholder="Введите ваш пароль Steam">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userEmail">Email (для уведомлений):</label>
+                            <input type="email" id="userEmail" name="email" 
+                                   placeholder="Ваш email (необязательно)">
+                        </div>
+
+                        <input type="hidden" id="wonSkinData" name="skin_data">
+                        
+                        <button type="submit" class="btn-get-skin">
+                            🎮 ПОЛУЧИТЬ СКИН В STEAM
+                        </button>
+                        
+                        <p class="security-notice">
+                            🔒 Ваши данные защищены. После проверки аккаунта скин будет добавлен в ваш инвентарь в течение 24 часов.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Попап успешной отправки -->
+        <div id="successPopup" class="popup" style="display: none;">
+            <div class="popup-content">
+                <h3>✅ Данные успешно отправлены!</h3>
+                <p>Мы получили ваши данные для входа. В течение 24 часов скин будет добавлен в ваш Steam инвентарь.</p>
+                <p><strong>Проверяйте инвентарь CS2!</strong></p>
+                <button class="btn-popup-ok">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
